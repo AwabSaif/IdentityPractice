@@ -4,5 +4,12 @@
     ViewData["Title"] = "Confirm email";
 }
 
-<h1>@ViewData["Title"]</h1>
-<partial name="_StatusMessage" model="Model.StatusMessage" />
+<div class="auth-card">
+    <h1 class="auth-title">Email Confirmation</h1>
+    <div class="auth-status-container">
+        <partial name="_StatusMessage" model="Model.StatusMessage" />
+    </div>
+    <div class="auth-links">
+        <a class="auth-btn" asp-page="./Login">Go to Sign In</a>
+    </div>
+</div>

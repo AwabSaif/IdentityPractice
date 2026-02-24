@@ -4,7 +4,12 @@
     ViewData["Title"] = "Locked out";
 }
 
-<header>
-    <h1 class="text-danger">@ViewData["Title"]</h1>
-    <p class="text-danger">This account has been locked out, please try again later.</p>
-</header>
+<div class="auth-card">
+    <h1 class="auth-title" style="color: var(--auth-danger);">Account Locked</h1>
+    <div class="auth-validation-summary">
+        This account has been locked out due to multiple failed attempts. Please try again later.
+    </div>
+    <div class="auth-links">
+        <a class="auth-link" asp-page="./Login">Back to log in</a>
+    </div>
+</div>

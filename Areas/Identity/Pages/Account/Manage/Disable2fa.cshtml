@@ -6,20 +6,16 @@
 }
 
 <partial name="_StatusMessage" for="StatusMessage" />
-<h3>@ViewData["Title"]</h3>
+<h3 class="auth-subtitle" style="text-align: left; margin-bottom: 1rem;">@ViewData["Title"]</h3>
 
-<div class="alert alert-warning" role="alert">
-    <p>
-        <strong>This action only disables 2FA.</strong>
-    </p>
-    <p>
+<div class="auth-validation-summary" style="background: rgba(255, 193, 7, 0.1); border-color: #ffc107; color: #ffc107; margin-bottom: 2rem;">
+    <strong>This action only disables 2FA.</strong>
+    <p style="font-size: 0.85rem; margin-top: 0.5rem;">
         Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key
-        used in an authenticator app you should <a asp-page="./ResetAuthenticator">reset your authenticator keys.</a>
+        used in an authenticator app you should <a class="auth-link" style="color: #ffc107;" asp-page="./ResetAuthenticator">reset your authenticator keys.</a>
     </p>
 </div>
 
-<div>
-    <form method="post">
-        <button class="btn btn-danger" type="submit">Disable 2FA</button>
-    </form>
-</div>
+<form method="post">
+    <button class="auth-btn" style="background-color: var(--auth-danger);" type="submit">Disable 2FA</button>
+</form>

@@ -2,9 +2,10 @@
 
 @if (!String.IsNullOrEmpty(Model))
 {
-    var statusMessageClass = Model.StartsWith("Error") ? "danger" : "success";
-    <div class="alert alert-@statusMessageClass alert-dismissible" role="alert">
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    var isError = Model.StartsWith("Error");
+    var cssClass = isError ? "auth-validation-summary" : "auth-success-msg";
+    <div class="@cssClass" role="alert" style="margin-bottom: 2rem; position: relative; padding-right: 3rem;">
         @Model
+        <button type="button" onclick="this.parentElement.style.display='none'" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: inherit; cursor: pointer; font-size: 1.2rem; opacity: 0.6;">&times;</button>
     </div>
 }

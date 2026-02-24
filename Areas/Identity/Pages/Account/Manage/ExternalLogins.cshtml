@@ -8,46 +8,33 @@
 <partial name="_StatusMessage" for="StatusMessage" />
 @if (Model.CurrentLogins?.Count > 0)
 {
-    <h3>Registered Logins</h3>
-    <table class="table">
-        <tbody>
-            @foreach (var login in Model.CurrentLogins)
-            {
-                <tr>
-                    <td id="@($"login-provider-{login.LoginProvider}")">@login.ProviderDisplayName</td>
-                    <td>
-                        @if (Model.ShowRemoveButton)
-                        {
-                            <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
-                                <div>
-                                    <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
-                                    <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
-                                    <button type="submit" class="btn btn-primary" title="Remove this @login.ProviderDisplayName login from your account">Remove</button>
-                                </div>
-                            </form>
-                        }
-                        else
-                        {
-                            @: &nbsp;
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <h3 class="auth-label" style="font-size: 1.1rem; color: var(--auth-text-main); margin-bottom: 1rem;">Registered Logins</h3>
+    <div style="margin-bottom: 2rem;">
+        @foreach (var login in Model.CurrentLogins)
+        {
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid var(--auth-card-border); border-radius: 10px; background: rgba(255,255,255,0.03); margin-bottom: 0.75rem;">
+                <span id="@($"login-provider-{login.LoginProvider}")" style="font-weight: 500;">@login.ProviderDisplayName</span>
+                @if (Model.ShowRemoveButton)
+                {
+                    <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
+                        <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
+                        <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
+                        <button type="submit" class="auth-btn" style="width: auto; padding: 0.5rem 1rem; margin-top: 0; background-color: var(--auth-danger); font-size: 0.85rem;" title="Remove this @login.ProviderDisplayName login from your account">Remove</button>
+                    </form>
+                }
+            </div>
+        }
+    </div>
 }
 @if (Model.OtherLogins?.Count > 0)
 {
-    <h4>Add another service to log in.</h4>
-    <hr />
-    <form id="link-login-form" asp-page-handler="LinkLogin" method="post" class="form-horizontal">
-        <div id="socialLoginList">
-            <p>
-                @foreach (var provider in Model.OtherLogins)
-                {
-                    <button id="@($"link-login-button-{provider.Name}")" type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                }
-            </p>
+    <h4 class="auth-label" style="font-size: 1.1rem; color: var(--auth-text-main); margin-bottom: 1rem;">Add another service</h4>
+    <form id="link-login-form" asp-page-handler="LinkLogin" method="post">
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            @foreach (var provider in Model.OtherLogins)
+            {
+                <button id="@($"link-login-button-{provider.Name}")" type="submit" class="auth-btn auth-btn-secondary" style="width: auto; padding: 0.6rem 1.2rem;" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+            }
         </div>
     </form>
 }

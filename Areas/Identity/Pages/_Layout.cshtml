@@ -1,0 +1,31 @@
+@using Microsoft.AspNetCore.Hosting
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@inject IWebHostEnvironment Environment
+@inject ICompositeViewEngine Engine
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - IdentityPractice Auth</title>
+    <link rel="stylesheet" href="~/css/auth-glass.css" asp-append-version="true" />
+</head>
+<body class="auth-body-bg">
+    <header>
+        <nav class="auth-navbar">
+            <a class="auth-navbar-brand" href="~/">IdentityPractice</a>
+            <div class="auth-navbar-links">
+                <a class="auth-navbar-link" href="~/">Home</a>
+                <partial name="_LoginPartial" />
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+        <div class="auth-container">
+            @RenderBody()
+        </div>
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

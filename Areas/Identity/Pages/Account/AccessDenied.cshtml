@@ -4,7 +4,12 @@
     ViewData["Title"] = "Access denied";
 }
 
-<header>
-    <h1 class="text-danger">@ViewData["Title"]</h1>
-    <p class="text-danger">You do not have access to this resource.</p>
-</header>
+<div class="auth-card">
+    <h1 class="auth-title" style="color: var(--auth-danger);">Access Denied</h1>
+    <div class="auth-validation-summary">
+        You do not have permission to access this resource.
+    </div>
+    <div class="auth-links">
+        <a class="auth-link" href="~/">Go to Home</a>
+    </div>
+</div>

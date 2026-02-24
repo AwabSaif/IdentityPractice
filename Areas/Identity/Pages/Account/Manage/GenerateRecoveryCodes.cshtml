@@ -6,22 +6,19 @@
 }
 
 <partial name="_StatusMessage" for="StatusMessage" />
-<h3>@ViewData["Title"]</h3>
-<div class="alert alert-warning" role="alert">
-    <p>
-        <span class="glyphicon glyphicon-warning-sign"></span>
-        <strong>Put these codes in a safe place.</strong>
-    </p>
-    <p>
+<h3 class="auth-subtitle" style="text-align: left; margin-bottom: 1rem;">@ViewData["Title"]</h3>
+
+<div class="auth-validation-summary" style="background: rgba(255, 193, 7, 0.1); border-color: #ffc107; color: #ffc107; margin-bottom: 2rem;">
+    <strong>Put these codes in a safe place.</strong>
+    <p style="font-size: 0.85rem; margin-top: 0.5rem;">
         If you lose your device and don't have the recovery codes you will lose access to your account.
     </p>
-    <p>
+    <p style="font-size: 0.85rem; margin-top: 0.5rem;">
         Generating new recovery codes does not change the keys used in authenticator apps. If you wish to change the key
-        used in an authenticator app you should <a asp-page="./ResetAuthenticator">reset your authenticator keys.</a>
+        used in an authenticator app you should <a class="auth-link" style="color: #ffc107;" asp-page="./ResetAuthenticator">reset your authenticator keys.</a>
     </p>
 </div>
-<div>
-    <form method="post">
-        <button class="btn btn-danger" type="submit">Generate Recovery Codes</button>
-    </form>
-</div>
+
+<form method="post">
+    <button class="auth-btn" style="background-color: var(--auth-danger);" type="submit">Generate Recovery Codes</button>
+</form>

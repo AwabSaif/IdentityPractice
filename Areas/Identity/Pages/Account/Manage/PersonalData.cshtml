@@ -5,20 +5,21 @@
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
-<h3>@ViewData["Title"]</h3>
+<h3 class="auth-subtitle" style="text-align: left; margin-bottom: 1rem;">@ViewData["Title"]</h3>
 
-<div class="row">
-    <div class="col-md-6">
-        <p>Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
-        <p>
-            <strong>Deleting this data will permanently remove your account, and this cannot be recovered.</strong>
-        </p>
-        <form id="download-data" asp-page="DownloadPersonalData" method="post">
-            <button class="btn btn-primary" type="submit">Download</button>
+<div style="margin-bottom: 2rem;">
+    <p class="auth-subtitle" style="text-align: left; margin-bottom: 1rem;">Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
+    <div class="auth-validation-summary" style="margin-bottom: 2rem;">
+        <strong>Deleting this data will permanently remove your account, and this cannot be recovered.</strong>
+    </div>
+    
+    <div style="display: flex; gap: 1rem;">
+        <form id="download-data" asp-page="DownloadPersonalData" method="post" style="flex: 1;">
+            <button class="auth-btn" type="submit">Download Data</button>
         </form>
-        <p>
-            <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger">Delete</a>
-        </p>
+        <div style="flex: 1;">
+            <a id="delete" asp-page="DeletePersonalData" class="auth-btn" style="background-color: var(--auth-danger);">Delete Account</a>
+        </div>
     </div>
 </div>
 

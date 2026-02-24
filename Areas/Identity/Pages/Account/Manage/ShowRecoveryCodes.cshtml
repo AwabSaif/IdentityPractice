@@ -6,20 +6,20 @@
 }
 
 <partial name="_StatusMessage" for="StatusMessage" />
-<h3>@ViewData["Title"]</h3>
-<div class="alert alert-warning" role="alert">
-    <p>
-        <strong>Put these codes in a safe place.</strong>
-    </p>
-    <p>
-        If you lose your device and don't have the recovery codes you will lose access to your account.
-    </p>
+<h3 class="auth-subtitle" style="text-align: left; margin-bottom: 1rem;">@ViewData["Title"]</h3>
+
+<div class="auth-validation-summary" style="background: rgba(255, 193, 7, 0.1); border-color: #ffc107; color: #ffc107; margin-bottom: 2rem;">
+    <strong>Put these codes in a safe place.</strong>
+    <p style="font-size: 0.85rem; margin-top: 0.5rem;">If you lose your device and don't have the recovery codes you will lose access to your account.</p>
 </div>
-<div class="row">
-    <div class="col-md-12">
-        @for (var row = 0; row < Model.RecoveryCodes.Length; row += 2)
-        {
-            <code class="recovery-code">@Model.RecoveryCodes[row]</code><text>&nbsp;</text><code class="recovery-code">@Model.RecoveryCodes[row + 1]</code><br />
-        }
-    </div>
+
+<div style="background: rgba(15, 23, 42, 0.4); border-radius: 12px; padding: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border: 1px solid var(--auth-card-border);">
+    @foreach (var code in Model.RecoveryCodes)
+    {
+        <code style="display: block; font-family: monospace; font-size: 1.1rem; color: var(--auth-primary); letter-spacing: 1px; background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 6px; text-align: center;">@code</code>
+    }
+</div>
+
+<div class="auth-links" style="margin-top: 2rem;">
+    <a class="auth-btn" asp-page="./TwoFactorAuthentication">Close & Return</a>
 </div>
