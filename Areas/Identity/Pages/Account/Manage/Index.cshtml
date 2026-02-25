@@ -15,6 +15,16 @@
         <label asp-for="Username" class="auth-label"></label>
         <input asp-for="Username" class="auth-input" style="opacity: 0.6; cursor: not-allowed;" disabled />
     </div>
+    <div class="auth-form-group">
+        <label asp-for="Input.FirstName" class="auth-label"></label>
+        <input asp-for="Input.FirstName" class="auth-input" placeholder="Enter your first name" />
+        <span asp-validation-for="Input.FirstName" class="auth-val-msg"></span>
+    </div>
+    <div class="auth-form-group">
+        <label asp-for="Input.LastName" class="auth-label"></label>
+        <input asp-for="Input.LastName" class="auth-input" placeholder="Enter your last name" />
+        <span asp-validation-for="Input.LastName" class="auth-val-msg"></span>
+    </div>
 
     <div class="auth-form-group">
         <label asp-for="Input.PhoneNumber" class="auth-label"></label>

@@ -2,7 +2,17 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="auth-card">
+    <h1 class="auth-title">Welcome</h1>
+    <p class="auth-subtitle">Discover our modern application built with ASP.NET Core.</p>
+    
+    <div class="auth-status-container">
+        <p style="color: var(--auth-text-muted); margin-bottom: 2rem;">
+            Experience a theme built for performance and aesthetics. No Bootstrap, just pure CSS Glassmorphism.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a asp-area="Identity" asp-page="/Account/Login" class="auth-btn" style="width: auto; padding: 0.75rem 2.5rem;">Get Started</a>
+            <a href="https://learn.microsoft.com/aspnet/core" class="auth-btn auth-btn-secondary" style="width: auto; padding: 0.75rem 2.5rem;">Learn More</a>
+        </div>
+    </div>
 </div>
