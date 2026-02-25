@@ -351,3 +351,18 @@ hr.auth-divider {
 .auth-manage-content {
     max-width: 500px;
 }
+
+/* Footer */
+.auth-footer {
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--auth-text-muted);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+.auth-footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
